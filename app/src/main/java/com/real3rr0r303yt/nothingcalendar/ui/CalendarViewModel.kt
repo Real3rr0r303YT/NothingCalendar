@@ -1,6 +1,7 @@
 package com.real3rr0r303yt.nothingcalendar.ui
 
 import android.app.Application
+import android.net.Uri
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -9,6 +10,9 @@ import androidx.lifecycle.viewModelScope
 import com.real3rr0r303yt.nothingcalendar.data.AppSettings
 import com.real3rr0r303yt.nothingcalendar.data.CalendarEvent
 import com.real3rr0r303yt.nothingcalendar.data.EventRepository
+import com.real3rr0r303yt.nothingcalendar.data.IcsExport
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import com.real3rr0r303yt.nothingcalendar.data.SettingsRepository
 import com.real3rr0r303yt.nothingcalendar.util.plusHourClamped
 import kotlinx.coroutines.flow.SharingStarted
@@ -80,6 +84,17 @@ class CalendarViewModel(app: Application) : AndroidViewModel(app) {
         eventRepository.upsert(event)
         selectedDate = event.date
         editor = null
+    }
+
+    /** Writes every event to [uri] as .ics; returns the number exported, or null on failure. */
+    suspend fun exportIcs(uri: Uri): Int? = withContext(Dispatchers.IO) {
+        val events = eventRepository.events.value
+        runCatching {
+            getApplication<Application>().contentResolver.openOutputStream(uri, "wt")!!.use {
+                it.write(IcsExport.build(events).toByteArray(Charsets.UTF_8))
+            }
+            events.size
+        }.getOrNull()
     }
 
     fun deleteEvent(event: CalendarEvent) {
