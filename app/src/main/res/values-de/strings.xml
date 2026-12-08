@@ -24,6 +24,14 @@
     <string name="haptics_desc">Vibration bei Tippen, Wischen und Speichern</string>
     <string name="week_start">Woche beginnt am</string>
     <string name="support">Spendier mir einen Kaffee</string>
+    <string name="export">Exportieren</string>
+    <string name="export_ics">Kalender exportieren</string>
+    <string name="export_ics_desc">Alle Termine als .ics-Datei für Google, Apple oder Outlook speichern</string>
+    <string name="export_failed">Datei konnte nicht gespeichert werden</string>
+    <plurals name="export_done">
+        <item quantity="one">%d Termin exportiert</item>
+        <item quantity="other">%d Termine exportiert</item>
+    </plurals>
     <string name="version">Version %1$s</string>
     <string name="title_required">Titel fehlt</string>
     <string name="end_before_start">Ende muss nach dem Beginn liegen</string>

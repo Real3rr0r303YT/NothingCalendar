@@ -43,6 +43,7 @@ fun SettingsSheet(
     onDismiss: () -> Unit,
     onHapticsChange: (Boolean) -> Unit,
     onWeekStartChange: (DayOfWeek) -> Unit,
+    onExport: () -> Unit,
 ) {
     val haptics = LocalHaptics.current
     val locale = currentLocale()
@@ -97,10 +98,29 @@ fun SettingsSheet(
                 }
             }
 
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.export_ics), style = MaterialTheme.typography.bodyLarge)
+                    Text(
+                        stringResource(R.string.export_ics_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = NothingColors.Grey500,
+                    )
+                }
+                PillButton(
+                    text = stringResource(R.string.export),
+                    style = PillStyle.Outlined,
+                    onClick = {
+                        haptics.click()
+                        onExport()
+                    },
+                )
+            }
+
             DottedDivider()
 
             PillButton(
-                text = "☕ " + stringResource(R.string.support),
+                text = stringResource(R.string.support),
                 style = PillStyle.Filled,
                 onClick = {
                     haptics.click()
