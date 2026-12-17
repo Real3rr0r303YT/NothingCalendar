@@ -25,6 +25,13 @@ class EventRepository(context: Context) {
         persist()
     }
 
+    /** Adds or replaces many events at once (one save, one widget refresh). */
+    fun upsertAll(events: List<CalendarEvent>) {
+        val ids = events.mapTo(HashSet()) { it.id }
+        _events.update { list -> list.filterNot { it.id in ids } + events }
+        persist()
+    }
+
     fun delete(id: String) {
         _events.update { list -> list.filterNot { it.id == id } }
         persist()

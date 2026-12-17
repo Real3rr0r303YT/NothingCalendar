@@ -28,6 +28,14 @@
     <string name="export_ics">Kalender exportieren</string>
     <string name="export_ics_desc">Alle Termine als .ics-Datei für Google, Apple oder Outlook speichern</string>
     <string name="export_failed">Datei konnte nicht gespeichert werden</string>
+    <string name="import_action">Importieren</string>
+    <string name="import_ics">Kalender importieren</string>
+    <string name="import_ics_desc">Termine aus einer .ics-Datei übernehmen (Google, Apple, Outlook)</string>
+    <string name="import_failed">Datei konnte nicht gelesen werden</string>
+    <plurals name="import_done">
+        <item quantity="one">%d Termin importiert</item>
+        <item quantity="other">%d Termine importiert</item>
+    </plurals>
     <plurals name="export_done">
         <item quantity="one">%d Termin exportiert</item>
         <item quantity="other">%d Termine exportiert</item>

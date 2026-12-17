@@ -3,6 +3,7 @@ package com.real3rr0r303yt.nothingcalendar.ui
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.CreateDocument
+import androidx.activity.result.contract.ActivityResultContracts.OpenDocument
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -53,6 +54,20 @@ fun NothingCalendarApp(vm: CalendarViewModel = viewModel()) {
         }
     }
 
+    val importLauncher = rememberLauncherForActivityResult(OpenDocument()) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            val count = vm.importIcs(uri)
+            val message = if (count != null) {
+                context.resources.getQuantityString(R.plurals.import_done, count, count)
+            } else {
+                context.getString(R.string.import_failed)
+            }
+            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+            if (count != null) haptics.confirm() else haptics.reject()
+        }
+    }
+
     CompositionLocalProvider(LocalHaptics provides haptics) {
         Surface(color = NothingColors.Black, modifier = Modifier.fillMaxSize()) {
             AnimatedContent(
@@ -83,6 +98,7 @@ fun NothingCalendarApp(vm: CalendarViewModel = viewModel()) {
                 onHapticsChange = vm::setHapticsEnabled,
                 onWeekStartChange = vm::setWeekStart,
                 onExport = { exportLauncher.launch("nothing-calendar.ics") },
+                onImport = { importLauncher.launch(arrayOf("text/calendar", "text/x-vcalendar", "application/octet-stream", "text/plain")) },
             )
         }
     }

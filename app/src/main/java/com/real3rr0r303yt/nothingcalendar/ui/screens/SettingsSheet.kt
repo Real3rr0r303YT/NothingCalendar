@@ -44,6 +44,7 @@ fun SettingsSheet(
     onHapticsChange: (Boolean) -> Unit,
     onWeekStartChange: (DayOfWeek) -> Unit,
     onExport: () -> Unit,
+    onImport: () -> Unit,
 ) {
     val haptics = LocalHaptics.current
     val locale = currentLocale()
@@ -113,6 +114,25 @@ fun SettingsSheet(
                     onClick = {
                         haptics.click()
                         onExport()
+                    },
+                )
+            }
+
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.import_ics), style = MaterialTheme.typography.bodyLarge)
+                    Text(
+                        stringResource(R.string.import_ics_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = NothingColors.Grey500,
+                    )
+                }
+                PillButton(
+                    text = stringResource(R.string.import_action),
+                    style = PillStyle.Outlined,
+                    onClick = {
+                        haptics.click()
+                        onImport()
                     },
                 )
             }

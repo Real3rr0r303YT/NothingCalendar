@@ -11,6 +11,7 @@ import com.real3rr0r303yt.nothingcalendar.data.AppSettings
 import com.real3rr0r303yt.nothingcalendar.data.CalendarEvent
 import com.real3rr0r303yt.nothingcalendar.data.EventRepository
 import com.real3rr0r303yt.nothingcalendar.data.IcsExport
+import com.real3rr0r303yt.nothingcalendar.data.IcsImport
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.real3rr0r303yt.nothingcalendar.data.SettingsRepository
@@ -94,6 +95,16 @@ class CalendarViewModel(app: Application) : AndroidViewModel(app) {
                 it.write(IcsExport.build(events).toByteArray(Charsets.UTF_8))
             }
             events.size
+        }.getOrNull()
+    }
+
+    /** Reads events from an .ics file at [uri]; returns the number imported, or null on failure. */
+    suspend fun importIcs(uri: Uri): Int? = withContext(Dispatchers.IO) {
+        runCatching {
+            val text = getApplication<Application>().contentResolver.openInputStream(uri)!!.use {
+                it.readBytes().toString(Charsets.UTF_8)
+            }
+            IcsImport.parse(text).also { if (it.isNotEmpty()) eventRepository.upsertAll(it) }.size
         }.getOrNull()
     }
 

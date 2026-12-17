@@ -29,6 +29,14 @@
     <string name="export_ics">Export calendar</string>
     <string name="export_ics_desc">Save all events as an .ics file for Google, Apple or Outlook</string>
     <string name="export_failed">Couldn’t save the file</string>
+    <string name="import_action">Import</string>
+    <string name="import_ics">Import calendar</string>
+    <string name="import_ics_desc">Add events from an .ics file (Google, Apple, Outlook)</string>
+    <string name="import_failed">Couldn’t read the file</string>
+    <plurals name="import_done">
+        <item quantity="one">%d event imported</item>
+        <item quantity="other">%d events imported</item>
+    </plurals>
     <plurals name="export_done">
         <item quantity="one">%d event exported</item>
         <item quantity="other">%d events exported</item>
